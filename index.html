@@ -1,0 +1,31 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Reforming | Energy and exergy</title>
+<style>body{font:16px/1.5 system-ui;color:#173647;background:#f2f6f5;margin:auto;max-width:960px;padding:4vw}h1,h2{font:clamp(29px,4vw,43px) Georgia;margin:12px 0}h2{font-size:24px}section,header{background:white;margin:16px 0;border-radius:12px;padding:20px;overflow:auto}header,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px}header{background:#143449;color:white}b{display:block;color:#9eeade;font-size:26px}input,button{box-sizing:border-box;border:1px solid #9eb4b0;padding:9px;border-radius:6px;font:inherit}input{display:block;width:100%}label{font-size:14px}button{cursor:pointer;background:#00665f;color:white;margin:4px 4px 4px 0}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:9px;border-bottom:1px solid #dde6e7}td:first-child,th:first-child{text-align:left}a,output{color:#00675f}output{display:block;margin-top:16px;font-weight:600}small{color:#415b6b}</style>
+<small>H. HAMAM &nbsp; / &nbsp; COMPUTATIONAL SUPPLEMENT &nbsp; · &nbsp; 1.0.0</small>
+<h1>Heating values and exergy in reforming</h1>
+<p>Two pairs of reactions differ by the same water–gas shift step. Compare their heating-value differences per mole of fuel. Change a product combustion energy to test which differences must agree.</p>
+<button id=restore>Restore reference values</button><button onclick="print()">Print results</button>
+<section><div class=grid><label>H₂ energy (kJ/mol)<input id=h type=number value=241.826 step=any></label><label>CO energy (kJ/mol)<input id=c type=number value=282.980 step=any></label></div>
+<output id=gap></output><p>Each value below is in MJ per kg of primary fuel. The printed and product columns are lower heating values. The final column uses the listed inlet value plus reaction heat divided by fuel mass.</p>
+<table><thead><tr><th>Feed<th>Printed<th>Products<th>Inlet + heat</tr></thead><tbody id=rows></tbody></table>
+<p>Complete conversion is assumed. Combustion water is gaseous. Product energy equals the sum of H₂ and CO combustion energies per reaction divided by grams of primary fuel consumed.</p></section>
+<h2>Exergy of the heat input</h2>
+<section class=grid><label>Source (K)<input type=number id=s value=973 step=any></label><label>Flame (K)<input type=number id=f value=2573 step=any></label><label>Heat (MJ/kg)<input type=number id=q value=4.99 step=any></label></section>
+<button id=equal>Set flame to source temperature</button>
+<header><div>Heat exergy (MJ/kg)<b id=heat></b></div><div>Carnot ratio<b id=ratio></b></div><div>Chemical coefficient<b id=chem></b></div></header>
+<p>Heat exergy is Q(1−298/Ts). The temperature ratio is (1−298/Tf)/(1−298/Ts). Chemical gain is fixed at 0.811601 MJ/kg for complete NH₃ decomposition with Model II reference data and ideal mixing at 298.15 K. Varying inputs is an algebraic test. No plant cycle is simulated.</p>
+<section><h2>Carbon deposition criterion</h2><div class=grid><label>Forward K<input id=k type=number value=4 step=any></label><label>Forward Q<input id=r type=number value=2 step=any></label></div><output id=sign></output><p>Illustrative dimensionless inputs. At unit graphite activity, the forward deposition reaction is unfavorable if Q exceeds K, or equivalently if 1/Q is below 1/K.</p></section>
+<small>Sources &nbsp; <a href="https://doi.org/10.1016/j.pecs.2026.101311">PECS 118, 101311</a> · <a href="https://doi.org/10.18434/T4D303">NIST SRD 69</a> · <a href="https://doi.org/10.5281/zenodo.25363564">Ammonia benchmark</a></small>
+<script>
+const $=id=>document.getElementById(id),set=(id,v)=>$(id).textContent=v,F=(x,d=3)=>x.toFixed(d)
+const data=[['CH₄ + steam',16.04246,3,1,50.009,206.1,62.854],['CH₄ + CO₂',16.04246,2,2,50.009,247.3,65.410],['CH₃OH',32.04186,2,1,19.93,91,22.772],['CH₃OH + steam',32.04186,3,0,19.93,49.7,21.348],['2 NH₃',34.06104,3,0,18.6,91.8,22.325]]
+function run(){
+const [h,c,s,f,q,k,r]=['h','c','s','f','q','k','r'].map(id=>$(id).valueAsNumber)
+let ok=h>0&&c>0
+set('gap',ok?'Product gap for both pairs '+F(c-h)+' kJ/mol · Printed gaps '+F((65.410-62.854)*16.04246)+' and '+F((22.772-21.348)*32.04186)+' kJ/mol':'Enter positive combustion energies.')
+$('rows').innerHTML=data.map(([name,m,a,b,v,d,p])=>'<tr><td>'+name+'</td><td>'+F(p)+'</td><td>'+(ok?F((a*h+b*c)/m):'—')+'</td><td>'+F(v+d/m)+'</td></tr>').join('')
+const B=q*(1-298/s)
+if(q>0&&s>298&&f>298){set('heat',F(B,5));set('ratio',F((1-298/f)/(1-298/s),5));set('chem',F(.81160121244453/B,5))}else{set('heat','Check Q > 0');set('ratio','Use T > 298 K');set('chem','—')}
+set('sign',k>0&&r>0?'ΔG / RT = '+F(Math.log(r)-Math.log(k))+' · '+(r>k?'Unfavorable':r<k?'Favorable':'Equilibrium')+' · 1/Q = '+F(1/r)+' · 1/K = '+F(1/k):'K and Q must be positive.')
+}
+document.addEventListener('input',run);$('restore').onclick=()=>{document.querySelectorAll('input').forEach(i=>i.value=i.defaultValue);run()};$('equal').onclick=()=>{$('f').value=$('s').value;run()};run()
+</script></html>

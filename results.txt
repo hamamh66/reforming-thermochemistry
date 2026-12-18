@@ -1,0 +1,21 @@
+methane + steam printed / products / inlet plus listed heat (MJ/kg) / product ratio / printed ratio
+   62.854 62.861805 62.856157 1.25701 1.2568
+methane + CO2 printed / products / inlet plus listed heat (MJ/kg) / product ratio / printed ratio
+   65.41 65.427123 65.424342 1.308307 1.307
+methanol printed / products / inlet plus listed heat (MJ/kg) / product ratio / printed ratio
+   22.772 23.925952 22.770035 1.200499 1.1426
+methanol + steam printed / products / inlet plus listed heat (MJ/kg) / product ratio / printed ratio
+   21.348 22.641569 21.481096 1.136055 1.0711
+ammonia (two moles) printed / products / inlet plus listed heat (MJ/kg) / product ratio / printed ratio
+   22.325 21.29935 21.295161 1.145126 1.2003
+Ammonia relative discrepancies in gain and total (%) 37.99620276360076 4.81540694548972
+Rows 2 1 printed gap, product gap, printed enthalpy difference 41.00452775999995 41.154000000000025 41.20000000000002
+Rows 3 4 printed gap, product gap, printed enthalpy difference 45.627608639999984 41.154000000000025 41.3
+Methanol gap discrepancy, kJ/mol and relative % 4.473608639999959 10.870410263886754
+Rows 6 and 7 by Hess law (kJ/mol) -131.3 -90.2
+Formation enthalpy check -131.296 -90.142
+Equation 12 residual C,H,O (0, 2, 1)
+At K=4, Q=2, forward Gibbs energy / RT: -0.6931471805599453
+Heat exergy MJ/kg, temperature ratio, implied destruction fraction 3.4617163412127443 1.274531819032402 -0.274531819032402
+Ideal full conversion reference, kJ/mol and ratio 13.821990680560857 0.23445052466667557
+All checks passed.

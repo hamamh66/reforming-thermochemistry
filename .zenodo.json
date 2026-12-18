@@ -1,0 +1,21 @@
+{
+  "title": "Heating values and exergy in pre-combustion reforming",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Hamam, Habib",
+      "orcid": "0000-0002-5320-1012",
+      "affiliation": "Universit\u00e9 de Moncton"
+    }
+  ],
+  "description": "Five reformate heating values, a water-gas shift cycle check, reaction balances, equilibrium conventions and the distinction between chemical exergy recovery and a Carnot-factor ratio. No plant performance is simulated.",
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/j.pecs.2026.101311",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}
